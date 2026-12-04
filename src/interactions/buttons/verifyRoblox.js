@@ -37,6 +37,22 @@ async function findGroupMembership(userId, groupId) {
   return memberships.find((entry) => String(entry?.group?.id) === String(groupId)) ?? null;
 }
 
+async function removeUnverifiedRole(member) {
+  const unverifiedRoleId = (process.env.UNVERIFIED_ROLE_ID || '').trim();
+  if (!/^\d+$/.test(unverifiedRoleId)) return;
+  if (!member.roles.cache.has(unverifiedRoleId)) return;
+
+  try {
+    await member.roles.remove(unverifiedRoleId, 'Roblox group verification');
+  } catch (error) {
+    logger.warn('Could not remove the unverified role', {
+      error: error.message,
+      roleId: unverifiedRoleId,
+      guildId: member.guild.id,
+    });
+  }
+}
+
 const verifyRobloxHandler = {
   name: 'verify_roblox',
   async execute(interaction, client) {
@@ -98,6 +114,7 @@ const verifyRobloxHandler = {
       const member = await interaction.guild.members.fetch(interaction.user.id);
 
       if (member.roles.cache.has(roleId)) {
+        await removeUnverifiedRole(member);
         await respond(interaction, COLORS.success, 'Already verified', 'You are already verified. Nothing more to do!');
         return;
       }
@@ -146,6 +163,7 @@ const verifyRobloxHandler = {
       }
 
       await member.roles.add(role, 'Roblox group verification');
+      await removeUnverifiedRole(member);
 
       logger.info('Roblox verification succeeded', {
         guildId: interaction.guildId,
