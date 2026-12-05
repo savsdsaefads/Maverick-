@@ -7,7 +7,7 @@ import { logger } from '../utils/logger.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const ASSETS_DIR = join(__dirname, '../assets');
-const DEFAULT_COOLDOWN_SECONDS = 30;
+const DEFAULT_COOLDOWN_SECONDS = 2;
 
 const lastTriggered = new Map();
 
