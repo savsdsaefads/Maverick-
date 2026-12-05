@@ -1,4 +1,4 @@
-import { Events } from 'discord.js';
+import { handleAutoResponses } from '../services/autoResponder.js'; import { Events } from 'discord.js';
 import { logger } from '../utils/logger.js';
 import { getLevelingConfig, getUserLevelData } from '../services/leveling/leveling.js';
 import { addXp } from '../services/leveling/xpSystem.js';
@@ -30,10 +30,12 @@ export default {
 
       logger.debug(`Message received from ${message.author.tag}: ${message.content}`);
 
-      const countingProcessed = await handleCountingGame(message, client);
+           const countingProcessed = await handleCountingGame(message, client);
       if (countingProcessed) {
         return;
       }
+
+      await handleAutoResponses(message);
 
       await handlePrefixCommand(message, client);
 
