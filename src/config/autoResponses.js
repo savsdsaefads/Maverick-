@@ -21,6 +21,12 @@ export const autoResponseRules = [
     triggers: ['stfu', 'sybau', 'gtfo', 'syfm'],
     match: 'word',
     reply: 'You should.',
+  },  
+  {
+    name: 'flamingo',
+    triggers: ['clark', 'flaming', 'notdatdeep', 'jason', 'flamingo'],
+    match: 'word',
+    reply: 'flamingoboy mentioned',
   },
   {
     name: 'uno-reverse',
